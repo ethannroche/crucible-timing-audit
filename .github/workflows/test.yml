@@ -15,3 +15,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python -m crucible.audit
+      - run: python -m crucible.prefix
+      - run: python -m crucible.controls --html timing.html
+      - run: python -S -m crucible.payroll --html payroll.html
+      - run: cmp payroll.html "examples/Payroll report.html"

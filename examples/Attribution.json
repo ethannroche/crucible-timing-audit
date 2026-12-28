@@ -1,0 +1,225 @@
+{
+  "panel_sha256": {
+    "10_Industry_Portfolios_CSV.zip": "02b2a2b13d4b060c3782fb06e4fe2b6cecf4e6186fd0c969639ac39a31bf3562",
+    "F-F_Research_Data_Factors_CSV.zip": "1b231c3a3e743143d13bdb8f0023a1f29e55a44ca0651378df5c829676b1d440"
+  },
+  "diagnostic_only": true,
+  "periods": {
+    "1962-1999": {
+      "20": {
+        "months": 456,
+        "net_cagr_pct": {
+          "core": 11.891824,
+          "matched": 11.614442,
+          "equal": 12.213262
+        },
+        "net_choice_pp": 0.277382,
+        "choice_block_95_pp": [
+          -0.47817,
+          1.06327
+        ],
+        "gross_choice_pp": 0.44341,
+        "gross_exposure_pp": -0.539026,
+        "relative_cost_pp": -0.225822,
+        "net_vs_equal_pp": -0.321438
+      },
+      "50": {
+        "months": 456,
+        "net_cagr_pct": {
+          "core": 11.443581,
+          "matched": 11.413495,
+          "equal": 12.112696
+        },
+        "net_choice_pp": 0.030086,
+        "choice_block_95_pp": [
+          -0.73926,
+          0.82283
+        ],
+        "gross_choice_pp": 0.44341,
+        "gross_exposure_pp": -0.539026,
+        "relative_cost_pp": -0.573499,
+        "net_vs_equal_pp": -0.669115
+      }
+    },
+    "2000-2010": {
+      "20": {
+        "months": 132,
+        "net_cagr_pct": {
+          "core": 3.966934,
+          "matched": 3.334356,
+          "equal": 4.188111
+        },
+        "net_choice_pp": 0.632578,
+        "choice_block_95_pp": [
+          -0.86444,
+          2.06195
+        ],
+        "gross_choice_pp": 0.789657,
+        "gross_exposure_pp": -0.810817,
+        "relative_cost_pp": -0.200016,
+        "net_vs_equal_pp": -0.221177
+      },
+      "50": {
+        "months": 132,
+        "net_cagr_pct": {
+          "core": 3.49786,
+          "matched": 3.098549,
+          "equal": 4.030006
+        },
+        "net_choice_pp": 0.399311,
+        "choice_block_95_pp": [
+          -1.15248,
+          1.87261
+        ],
+        "gross_choice_pp": 0.789657,
+        "gross_exposure_pp": -0.810817,
+        "relative_cost_pp": -0.510985,
+        "net_vs_equal_pp": -0.532146
+      }
+    },
+    "2011-2025": {
+      "20": {
+        "months": 180,
+        "net_cagr_pct": {
+          "core": 12.865352,
+          "matched": 12.099886,
+          "equal": 12.555753
+        },
+        "net_choice_pp": 0.765466,
+        "choice_block_95_pp": [
+          -0.65543,
+          2.23524
+        ],
+        "gross_choice_pp": 0.952968,
+        "gross_exposure_pp": -0.414706,
+        "relative_cost_pp": -0.228662,
+        "net_vs_equal_pp": 0.309599
+      },
+      "50": {
+        "months": 180,
+        "net_cagr_pct": {
+          "core": 12.375756,
+          "matched": 11.888706,
+          "equal": 12.408848
+        },
+        "net_choice_pp": 0.48705,
+        "choice_block_95_pp": [
+          -0.97499,
+          1.99215
+        ],
+        "gross_choice_pp": 0.952968,
+        "gross_exposure_pp": -0.414706,
+        "relative_cost_pp": -0.571354,
+        "net_vs_equal_pp": -0.033092
+      }
+    },
+    "2011-2015": {
+      "20": {
+        "months": 60,
+        "net_cagr_pct": {
+          "core": 11.625579,
+          "matched": 11.477167,
+          "equal": 11.491101
+        },
+        "net_choice_pp": 0.148412,
+        "choice_block_95_pp": [
+          -1.04287,
+          1.61499
+        ],
+        "gross_choice_pp": 0.3481,
+        "gross_exposure_pp": -0.00378,
+        "relative_cost_pp": -0.209843,
+        "net_vs_equal_pp": 0.134477
+      },
+      "50": {
+        "months": 60,
+        "net_cagr_pct": {
+          "core": 11.106195,
+          "matched": 11.255119,
+          "equal": 11.284613
+        },
+        "net_choice_pp": -0.148924,
+        "choice_block_95_pp": [
+          -1.3616,
+          1.35783
+        ],
+        "gross_choice_pp": 0.3481,
+        "gross_exposure_pp": -0.00378,
+        "relative_cost_pp": -0.522738,
+        "net_vs_equal_pp": -0.178418
+      }
+    },
+    "2016-2020": {
+      "20": {
+        "months": 60,
+        "net_cagr_pct": {
+          "core": 14.081531,
+          "matched": 12.953138,
+          "equal": 13.973244
+        },
+        "net_choice_pp": 1.128393,
+        "choice_block_95_pp": [
+          -0.78444,
+          2.91754
+        ],
+        "gross_choice_pp": 1.288744,
+        "gross_exposure_pp": -0.958952,
+        "relative_cost_pp": -0.221505,
+        "net_vs_equal_pp": 0.108287
+      },
+      "50": {
+        "months": 60,
+        "net_cagr_pct": {
+          "core": 13.513924,
+          "matched": 12.622647,
+          "equal": 13.738464
+        },
+        "net_choice_pp": 0.891277,
+        "choice_block_95_pp": [
+          -1.04264,
+          2.74037
+        ],
+        "gross_choice_pp": 1.288744,
+        "gross_exposure_pp": -0.958952,
+        "relative_cost_pp": -0.554333,
+        "net_vs_equal_pp": -0.22454
+      }
+    },
+    "2021-2025": {
+      "20": {
+        "months": 60,
+        "net_cagr_pct": {
+          "core": 12.735001,
+          "matched": 11.69749,
+          "equal": 12.039741
+        },
+        "net_choice_pp": 1.037511,
+        "choice_block_95_pp": [
+          -2.26913,
+          4.65272
+        ],
+        "gross_choice_pp": 1.229753,
+        "gross_exposure_pp": -0.290546,
+        "relative_cost_pp": -0.243947,
+        "net_vs_equal_pp": 0.69526
+      },
+      "50": {
+        "months": 60,
+        "net_cagr_pct": {
+          "core": 12.103789,
+          "matched": 11.350793,
+          "equal": 11.773618
+        },
+        "net_choice_pp": 0.752996,
+        "choice_block_95_pp": [
+          -2.61596,
+          4.46228
+        ],
+        "gross_choice_pp": 1.229753,
+        "gross_exposure_pp": -0.290546,
+        "relative_cost_pp": -0.609036,
+        "net_vs_equal_pp": 0.330171
+      }
+    }
+  }
+}

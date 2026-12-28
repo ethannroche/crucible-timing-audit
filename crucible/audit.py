@@ -26,33 +26,47 @@ def load_panel(seed: int = 0) -> Panel:
 
 def simulate(panel: Panel, g: dict) -> dict:
     target = strategy.target_weights(panel.returns, panel.vix, g)
-    return engine.run(panel.returns, target, panel.y10, band=g["band"],
-                      dd_brake=g["dd_brake"], dd_scale=g["dd_scale"])
+    result = engine.run(panel.returns, target, panel.y10, band=g["band"],
+                        dd_brake=g["dd_brake"], dd_scale=g["dd_scale"])
+    return {**result, "target": target}
 
 
 def compare(before, after, k):
-    # k is the first future row. Check net returns and the next held weights.
-    return (before["returns"].iloc[:k].equals(after["returns"].iloc[:k]) and
+    # k is the first future row. Execution lag hides a lead at k-1 in
+    # held weights, so compare decisions before limits and execution too.
+    return (before["target"].iloc[:k].equals(after["target"].iloc[:k]) and
+            before["returns"].iloc[:k].equals(after["returns"].iloc[:k]) and
             before["held"].iloc[:k+1].equals(after["held"].iloc[:k+1]))
 
 
-def audit():
+def fixed_rules():
     chooser = random.Random(7)
-    rules = [strategy.random_genome(chooser) for _ in range(5)]
+    return [strategy.random_genome(chooser) for _ in range(5)]
+
+
+def shuffle_future(panel: Panel, seed: int, k: int) -> Panel:
+    """Reorder returns from row k onward, keeping rates and volatility fixed."""
+    r = panel.returns.copy()
+    order = np.random.default_rng(10000 + seed + k).permutation(len(r)-k)
+    r.iloc[k:] = panel.returns.iloc[k + order].to_numpy()
+    return Panel(r, panel.y10, panel.vix)
+
+
+def audit():
+    rules = fixed_rules()
     total = matched = controls = detected = 0
     for seed in range(10):
         panel = load_panel(seed)
         ref = [simulate(panel, g) for g in rules]
         for k in (120, 240, 360):
-            r = panel.returns.copy()
-            order = np.random.default_rng(10000 + seed + k).permutation(len(r)-k)
-            r.iloc[k:] = panel.returns.iloc[k + order].to_numpy()
-            # Positive control intentionally credits next month's return at t.
-            original = panel.returns["EQ_US"].shift(-1)
-            faulty = r["EQ_US"].shift(-1)
-            detected += int(original.iloc[k-1] != faulty.iloc[k-1])
+            changed = shuffle_future(panel, seed, k)
+            r = changed.returns
+            # Isolate a faulty decision using next month's return as its
+            # target. Keep both books identical to exercise the target check.
+            original = {**ref[0], "target": panel.returns[["EQ_US"]].shift(-1)}
+            faulty = {**ref[0], "target": r[["EQ_US"]].shift(-1)}
+            detected += int(not compare(original, faulty, k))
             controls += 1
-            changed = Panel(r, panel.y10, panel.vix)
             for g, base in zip(rules, ref, strict=True):
                 matched += int(compare(base, simulate(changed, g), k))
                 total += 1

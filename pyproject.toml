@@ -15,3 +15,10 @@ test = ["pytest>=8"]
 
 [tool.setuptools]
 packages = ["crucible"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "test-*.py", "*_test.py"]
+
+[tool.setuptools.package-data]
+crucible = ["resources/*.csv"]

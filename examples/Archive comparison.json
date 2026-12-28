@@ -1,0 +1,51 @@
+{
+  "window": [
+    "2016-01",
+    "2025-12"
+  ],
+  "fed_vertex_cells_compared": 360,
+  "bls_pairs": 119,
+  "archive_pairs": 116,
+  "shared_pairs": 116,
+  "shared_reversal_disagreements": [],
+  "no_pair_either": [
+    "2025-10"
+  ],
+  "bls_only": [
+    "2025-07",
+    "2025-08",
+    "2025-09"
+  ],
+  "archive_only": [],
+  "bls_reversals": [
+    "2017-09",
+    "2025-06",
+    "2025-08",
+    "2025-12"
+  ],
+  "archive_reversals": [
+    "2017-09",
+    "2025-06",
+    "2025-12"
+  ],
+  "common_value_differences": [
+    {
+      "month": "2020-02",
+      "column": "third",
+      "bls": 251,
+      "archive": 230
+    },
+    {
+      "month": "2020-03",
+      "column": "second",
+      "bls": -881,
+      "archive": -870
+    },
+    {
+      "month": "2020-04",
+      "column": "first",
+      "bls": -20537,
+      "archive": -20500
+    }
+  ]
+}

@@ -78,7 +78,10 @@ def _signal(prices: pd.DataFrame, rets: pd.DataFrame, g: dict) -> pd.DataFrame:
         # and only those whose own trailing return is positive (absolute filter).
         logr = np.log1p(rets)
         score = sum(np.expm1(logr.rolling(lb).sum()) for lb in g["lookbacks"]) / len(g["lookbacks"])
-        rank = score.rank(axis=1, ascending=False)
+        # Average ranks can select too many or too few assets at the cutoff.
+        # Break exact ties by symbol, independent of the input column order.
+        rank = (score.sort_index(axis=1).rank(axis=1, ascending=False, method="first")
+                .reindex(columns=score.columns))
         sig = ((rank <= g.get("top_k", 3)) & (score > 0)).astype(float).where(score.notna())
     else:
         parts = []
@@ -134,6 +137,12 @@ def target_weights(rets: pd.DataFrame, vix: pd.Series, g: dict) -> pd.DataFrame:
     w = pd.DataFrame(out, index=r.index, columns=cols).clip(-g["max_w"], g["max_w"])
 
     if g["vix_cap"] is not None and "EQ_US" in w.columns:
-        hot = (vix.reindex(w.index) > g["vix_cap"]).fillna(False)
+        # A missing observation must not silently turn off an enabled cap.
+        if not isinstance(vix, pd.Series) or not vix.index.is_unique:
+            raise ValueError("VIX must have one observation per decision month")
+        observed = vix.reindex(w.index).to_numpy(dtype=float, na_value=np.nan)
+        if not np.isfinite(observed).all():
+            raise ValueError("VIX must be finite for every decision month")
+        hot = observed > g["vix_cap"]
         w.loc[hot, "EQ_US"] = w.loc[hot, "EQ_US"] * g["vix_scale"]
     return w
